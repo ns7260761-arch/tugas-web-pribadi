@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page Pribadi — Nayla Salsabila</title>
+    <meta name="description" content="Landing page pribadi Nayla Salsabila — desainer poster, editor video, dan pecinta memasak." />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Nayla Salsabila — Landing Page Pribadi" />
+    <meta property="og:description" content="Landing page pribadi Nayla Salsabila — desainer poster, editor video, dan pecinta memasak." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://naylasalsabila.dev" />
+    <meta property="og:image" content="https://naylasalsabila.dev/assets/og-image.jpg" />
+
+    <style>
+        /* Reset & Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #faf9f6;
+            color: #1e1e2a;
+            line-height: 1.6;
+            padding: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header & Nav */
+        header {
+            background: #1e1e2a;
+            color: #f0efe7;
+            padding: 1.5rem 2rem;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        header h1 span {
+            color: #f7c948;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #f0efe7;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        nav a:hover {
+            border-bottom-color: #f7c948;
+        }
+
+        /* Main Layout */
+        main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Article (konten utama) */
+        article {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        article h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #1e1e2a;
+        }
+
+        article h2 + p {
+            font-size: 1.1rem;
+            color: #4a4a5a;
+            margin-bottom: 1.5rem;
+        }
+
+        article h3 {
+            font-size: 1.3rem;
+            margin: 1.8rem 0 0.8rem 0;
+            color: #1e1e2a;
+            border-left: 5px solid #f7c948;
+            padding-left: 0.8rem;
+        }
+
+        article p {
+            margin-bottom: 1rem;
+            color: #2e2e3e;
+        }
+
+        /* Figure & Figcaption */
+        figure {
+            margin: 1.8rem 0;
+            background: #f3f2ee;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            display: block;
+            margin: 0 auto;
+        }
+
+        figcaption {
+            margin-top: 0.6rem;
+            font-size: 0.95rem;
+            color: #4a4a5a;
+            font-style: italic;
+        }
+
+        /* Aside (sidebar) */
+        aside {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            align-self: start;
+        }
+
+        aside h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1e1e2a;
+            border-bottom: 3px solid #f7c948;
+            padding-bottom: 0.4rem;
+        }
+
+        aside time {
+            display: block;
+            background: #f3f2ee;
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            color: #1e1e2a;
+        }
+
+        aside ul {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        aside ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecebe6;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        aside ul li::before {
+            content: "▹";
+            color: #f7c948;
+            font-weight: bold;
+        }
+
+        /* Form */
+        section#contact {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2.5rem;
+        }
+
+        section#contact h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: #1e1e2a;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem 2rem;
+        }
+
+        form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        form label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.2rem;
+            color: #1e1e2a;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #dcdbd4;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            background: #faf9f6;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            outline: none;
+            border-color: #f7c948;
+            background: #ffffff;
+        }
+
+        form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        form .range-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        form .range-group input[type="range"] {
+            flex: 1;
+            padding: 0;
+            border: none;
+            background: transparent;
+            accent-color: #f7c948;
+        }
+
+        form .range-group span {
+            font-weight: 500;
+            min-width: 2.5rem;
+            color: #1e1e2a;
+        }
+
+        form button {
+            grid-column: 1 / -1;
+            background: #1e1e2a;
+            color: #f0efe7;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            justify-self: start;
+            min-width: 180px;
+        }
+
+        form button:hover {
+            background: #f7c948;
+            color: #1e1e2a;
+        }
+
+        form button:active {
+            transform: scale(0.97);
+        }
+
+        /* Input validation styling */
+        form input:invalid:not(:placeholder-shown),
+        form textarea:invalid:not(:placeholder-shown) {
+            border-color: #d45a5a;
+        }
+
+        form input:valid:not(:placeholder-shown),
+        form textarea:valid:not(:placeholder-shown) {
+            border-color: #4caf84;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e1e2a;
+            color: #b0afaa;
+            padding: 1.8rem 2rem;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer a {
+            color: #f7c948;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            form .full-width {
+                grid-column: 1;
+            }
+
+            form button {
+                justify-self: stretch;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+            header,
+            article,
+            aside,
+            section#contact,
+            footer {
+                padding: 1.2rem;
+            }
+            article h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <h1>Nayla <span>Salsabila</span></h1>
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main>
+
+        <!-- ===== ARTICLE ===== -->
+        <article>
+            <h2 id="tentang">Halo, Saya Nayla 👋</h2>
+            <p>Desainer poster, editor video, dan pecinta memasak </p>
+
+            <figure>
+                <img
+           <img
+            src="WhatsApp Image 2026-08-23 at 09.02.58.jpeg" 
+            alt="Foto profil Nayla Salsabila"
+            style="width: 100%; max-width: 350px; height: auto; border-radius: 16px; display: block; margin: 0 auto;"
+            loading="lazy"
+                
+                />
+                <figcaption>Nayla Salsabila — menggabungkan kreativitas visual dan cita rasa dalam setiap karya.</figcaption>
+            </figure>
+
+            <h3 id="keahlian">Keahlian &amp; Hobi</h3>
+            <p>
+                Saya memiliki ketertarikan besar pada dunia desain grafis, terutama pembuatan poster yang komunikatif dan estetis. Selain itu, saya juga aktif mengedit video untuk berbagai keperluan, mulai dari konten media sosial hingga promosi. Di luar layar, saya sangat menikmati memasak — bagi saya, dapur adalah tempat bereksperimen dan menciptakan hidangan yang menggugah selera.
+            </p>
+
+            <h3>Pendekatan Kreatif</h3>
+            <p>
+                Saya percaya bahwa setiap proyek adalah cerita yang perlu disampaikan dengan visual yang kuat dan sentuhan personal. Baik itu poster, video, atau resep masakan, saya selalu berusaha menghadirkan nilai estetika dan fungsi yang seimbang.
+            </p>
+        </article>
+
+        <!-- ===== ASIDE ===== -->
+        <aside>
+            <h2>Info Singkat</h2>
+
+            <!-- time element untuk tanggal -->
+            <time datetime="2026-08-25">📅 25 Agustus 2026</time>
+
+            <h3>Keahlian Utama</h3>
+            <ul>
+                <li>Desain Poster (Canva)</li>
+                <li>Edit Video (CapCut)</li>
+                <li>Memasak &amp; Resep Kreatif</li>
+            </ul>
+
+            <h3 style="margin-top: 1.5rem;">Hobi Favorit</h3>
+            <ul>
+                <li>Mencoba resep baru</li>
+                <li>Fotografi makanan</li>
+                <li>Menonton tutorial desain</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- ========== SECTION — FORM ========== -->
+    <section id="contact">
+        <h2>Hubungi Saya</h2>
+        <p style="margin-bottom: 1.2rem; color: #4a4a5a;">
+            Tertarik untuk berkolaborasi atau sekadar berbagi resep? Isi formulir di bawah, saya akan merespons dalam 1×24 jam.
+        </p>
+
+        <form action="#" method="POST" novalidate>
+            <!-- Nama -->
+            <div class="full-width">
+                <label for="nama">Nama Lengkap <span aria-hidden="true">*</span></label>
+                <input
+                type="text"
+                id="nama"
+                name="nama"
+                placeholder="Contoh: Nayla Salsabila"
+                required
+                autocomplete="name"
+                />
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label for="email">Alamat Email <span aria-hidden="true">*</span></label>
+                <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="nayla@email.com"
+                required
+                autocomplete="email"
+                />
+            </div>
+
+            <!-- Tanggal (input type date) -->
+            <div>
+                <label for="tanggal">Tanggal Rencana Kontak</label>
+                <input type="date" id="tanggal" name="tanggal" />
+            </div>
+
+            <!-- Warna favorit (input type color) -->
+            <div>
+                <label for="warna">Warna Favorit</label>
+                <input type="color" id="warna" name="warna" value="#e67e22" />
+            </div>
+
+            <!-- Range (input type range) -->
+            <div class="full-width">
+                <label for="skala">Seberapa tertarik? (1–10)</label>
+                <div class="range-group">
+                    <input
+                    type="range"
+                    id="skala"
+                    name="skala"
+                    min="1"
+                    max="10"
+                    value="8"
+                    step="1"
+                    aria-label="Skala ketertarikan dari 1 hingga 10"
+                    />
+                    <span id="skala-value">8</span>
+                </div>
+            </div>
+
+            <!-- Pesan -->
+            <div class="full-width">
+                <label for="pesan">Pesan / Pertanyaan <span aria-hidden="true">*</span></label>
+                <textarea
+                id="pesan"
+                name="pesan"
+                placeholder="Tulis pesan Anda di sini..."
+                required
+                minlength="5"
+            ></textarea>
+        </div>
+
+        <button type="submit">Kirim Pesan</button>
+    </form>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <p>&copy; 2026 <a href="#">Nayla Salsabila</a>. Dibangun dengan <span aria-hidden="true">❤️</span> dan HTML5 semantik.</p>
+    <p>
+        <time datetime="2026-08-25">Terakhir diperbarui: 22 Agustus 2026</time>
+    </p>
+</footer>
+
+<!-- ========== SKRIP KECIL UNTUK RANGE ========== -->
+<script>
+    (function() {
+        const range = document.getElementById('skala');
+        const output = document.getElementById('skala-value');
+        if (range && output) {
+            range.addEventListener('input', function() {
+                output.textContent = this.value;
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>
